@@ -1,7 +1,7 @@
 Complex, multi-state tasks easily become a giant code-mess class.
 A good way to overcome this, is to decompose each execution steps to its own state. This wiki section describes core concepts and implementation details of using State pattern with Itmo.Dev.Platform.BackgroundTasks.
 
-Sample code: https://github.com/itmo-is-dev/platform/tree/master/samples/Itmo.Dev.Platform.BackgroundTasks.Samples/StateTask
+[sample code](https://github.com/itmo-is-dev/platform/tree/master/samples/Itmo.Dev.Platform.BackgroundTasks.Samples/StateTask)
 
 # Idea
 
