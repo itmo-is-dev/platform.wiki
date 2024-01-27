@@ -42,6 +42,12 @@ public class ExampleBackgroundTask : IBackgroundTask<
 }
 ```
 
+Add background task name
+
+```csharp
+public static string Name => nameof(ExampleBackgroundTask);
+```
+
 And implement `ExecuteAsync` method
 
 ```csharp
