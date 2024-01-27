@@ -233,6 +233,31 @@ In the example above, we process handler result. We always update current state 
 
 If retuned handler result does not match either `Finished` or `FinishedWithResult` cases - something went really wrong, so we return failure result from the task.
 
+## Completed state
+
+You should always have a completed state. The move to this state will be performed by the state handler corresponding to the last step of your task execution. This handler should return `FinishedWithResult` with completed state and finished `BackgroundTaskExecutionResult`.
+
+For to keep state handling unified, you should create a completed state handler, which would return `FinishedWithResult` with the same completed state and failed `BackgroundTaskExecutionResult` (additionally you can write an error message telling that the already completed task was invoked)
+
+```cs
+public class CompletedStateHandler : IStateHandler<CompletedState>
+{
+    public ValueTask<StateHandlerResult> HandleAsync(
+        CompletedState state,
+        StateHandlerContext context,
+        CancellationToken cancellationToken)
+    {
+        var error = new StateTaskError("Task is in completed state");
+
+        var result = new StateHandlerResult.FinishedWithResult(
+            state,
+            BackgroundTaskExecutionResult.Failure.ForEmptyResult().WithError(error));
+
+        return ValueTask.FromResult<StateHandlerResult>(result);
+    }
+}
+```
+
 # Summary
 
 This task implementation will continuously 
