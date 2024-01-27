@@ -148,3 +148,38 @@ public class WaitingFirstStateHandler : IStateHandler<WaitingFirstState>
 ```
 
 In our case, after WaitingFirstState - comes FirstState. Note that `StateHandlerResult.Finished` is used here, as the task does not have to wait for anything, it can process FirstState in the current execution.
+
+## Background task handler
+
+When using State pattern, your background task will become an engine, running this state machine. It has to 1) execute handler for current state, 2) process handler result
+
+### Handling current state
+
+To handle current state you need to determine which handler is designated for it. Simplest, and probably the best, way to do it, is to match state types with switch expression. You would have to inject `IServiceProvider` into a background task to create the handlers themselves. 
+
+> You can register your handler in DI directly, or you can use `ActivatorUtilities` to create them (as used in further example).
+
+```cs
+private ValueTask<StateHandlerResult> HandleAsync(
+    TaskState taskState,
+    StateHandlerContext context,
+    CancellationToken cancellationToken)
+{
+    return taskState switch
+    {
+        StartingState state => ActivatorUtilities
+            .CreateInstance<StartingStateHandler>(_serviceProvider)
+            .HandleAsync(state, context, cancellationToken),
+        WaitingFirstState state => ActivatorUtilities
+            .CreateInstance<WaitingFirstStateHandler>(_serviceProvider)
+            .HandleAsync(state, context, cancellationToken),
+        FirstState state => ActivatorUtilities
+            .CreateInstance<FirstStateHandler>(_serviceProvider)
+            .HandleAsync(state, context, cancellationToken),
+        CompletedState state => ActivatorUtilities
+            .CreateInstance<CompletedStateHandler>(_serviceProvider)
+            .HandleAsync(state, context, cancellationToken),
+        _ => throw new ArgumentOutOfRangeException(nameof(taskState), taskState, "Could not resolve state handler"),
+    };
+}
+```
