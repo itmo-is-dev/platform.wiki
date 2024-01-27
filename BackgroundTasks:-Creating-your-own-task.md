@@ -13,6 +13,7 @@ Suspension can occur when task execution is cancelled due to application shutdow
 In this case, execution metadata is persisted and would be loaded when task execution proceeds (when application is restarted).
 
 You can use mutable model as execution metadata, modifying it as the execution process goes.
+
 To avoid repeating operation execution (ensuring idempotency) modify execution metadata only when changes are persisted,
 ex: transaction is committed and you update page token of some long running operation.
 
@@ -52,10 +53,14 @@ public Task<BackgroundTaskExecutionResult<EmptyExecutionResult, EmptyError>> Exe
 # BackgroundTaskExecutionResult helpers
 
 Task execution has to finish with one of the certain results (success, suspended, failure, cancellation)
+
 To return there values, use special static helper class - `BackgroundTaskExecutionResult`
+
 It provides builders for the results. These builders has two kinds of methods `With*` and `For*`. 
+
 The difference between them, is that `With*` methods used for parameters, that expect values, and `For*` methods, used 
 to specify type arguments (for type inference).
+
 These method's semantics are explained for each result builder in the following section.
 
 ## Success
@@ -64,7 +69,7 @@ These method's semantics are explained for each result builder in the following 
 BackgroundTaskExecutionResult.Success.WithResult(EmptyExecutionResult.Value).ForError<EmptyError>();
 ```
 
-As success result expects a result object, method `WithResult` is used to specify result part of task execution result.
+As success result expects a result object, method `WithResult` is used to specify result part of task execution result.\
 As success result does not expect error, method `ForError` is used to specify error type, without returning any error.
 
 Alternatively, if you have empty result, or empty error, you can use methods `WithEmptyResult` and `ForEmptyError` respectively.
@@ -75,7 +80,7 @@ Alternatively, if you have empty result, or empty error, you can use methods `Wi
 BackgroundTaskExecutionResult.Suspended.ForResult<EmptyExecutionResult>().ForError<EmptyError>();
 ```
 
-As suspended result does not expect a result object, method `ForResult` is used to specify result type, without returning any value.
+As suspended result does not expect a result object, method `ForResult` is used to specify result type, without returning any value.\
 As suspended result does not expect error, method `ForError` is used to specify error type, without returning any error.
 
 Alternatively, if you have empty result, or empty error, you can use methods `ForEmptyResult` and `ForEmptyError` respectively.
