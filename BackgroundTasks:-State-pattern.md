@@ -17,13 +17,13 @@ Main pattern implementation idea is described by couple of entities: task state,
 
 ## Entities
 
-Task state denotes a stage in task execution it's object must be stored in task's execution metadata, to persist state changes between stages execution. Task state must store the data, required to execute the stage. If one stage is passing data to another, it has to be done through states.
+Task state denotes a stage in task execution it's object must be stored in task's execution metadata to persist state changes between stages execution. Task state must store the data, required to execute the stage. If one stage is passing data to another, it has to be done through states.
 
-State handlers are used to implement task execution stages. They receive handled state itself, and some context (usually task id and metadata). As states are stored inside execution metadata, they can be mutable, if you need to persist some stages context in event of service being stopped (ex: when loading paginated data, you can store cursor in a state, and update it after each page processing. if application would be stopped, cursor will be restored after application restart).
+State handlers are used to implement task execution stages. They receive handled state itself, and some context (usually task id and metadata). As states are stored inside execution metadata, they can be mutable if you need to persist some stages context in event of service being stopped (ex: when loading paginated data, you can store cursor in a state, and update it after each page processing. if application would be stopped, cursor will be restored after application restart).
 
 Moves between the states should be encapsulated in state handlers.
 
-State handler execution can return two kinds of results: Finished, FinishedWithResult. The first one is used to make a state move without returning any task result, so the task would process next state in the same run. Second kind is used to either suspend task execution (in case you need to wait on some operation callback from outside service), or end task execution (with success or failure).
+State handler execution can return two kinds of results: Finished, FinishedWithResult. The first one is used to make a state move without returning any task result, so the task would process next state in the same execution. Second kind is used to either suspend task execution (in case you need to wait on some operation callback from outside service), or end task execution (with success or failure).
 
 ## Waiting states
 
@@ -271,3 +271,13 @@ public class CompletedStateHandler : IStateHandler<CompletedState>
 This task implementation will continuously execute state handlers until it receives `FinishedWithResult` handler result. If it will contain suspended `BackgroundTaskExecutionResult`, the task would wait for you to somehow proceed it. If received `BackgroundTaskExecutionResult` would be terminal (ie: completed, failed, cancelled) task execution will finish.
 
 Described approach helps to distinctly decompose big business process implemented as a background task, while maintaining process logical cohesion.
+
+# Conserns
+
+## Out of order suspend/proceed
+
+This issue can be seen during waiting state part of task execution. If outside operation can complete really fast, in a way that it's callback could be received prior to background task execution, that yielded suspended result, in completed. In that case, your code may attempt to proceed a "non existing" to formed query task, leading to errors.
+
+If this scenario is possible in your use case, you should consider using Transactional Inbox pattern, to store and retry outside operation callback. (`Itmo.Dev.Platform.MessagePersistence` package, that will implement transactional boxes TBA).
+
+Alternatively, if you do not have this option, you can start another background task if you wouldn't find a 
