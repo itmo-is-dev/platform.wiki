@@ -16,6 +16,8 @@ You can use mutable model as execution metadata, modifying it as the execution p
 To avoid repeating operation execution (ensuring idempotency) modify execution metadata only when changes are persisted,
 ex: transaction is committed and you update page token of some long running operation.
 
+If your background task has no specific execution metadata, you should use `EmptyExecutionMetadata` type.
+
 ## Results
 If your task yields some result at the end of its execution, you can create type, implementing `IBackgroundTaskResult`,
 otherwise, if task yields no result, you should use `EmptyExecutionResult` type
