@@ -17,9 +17,9 @@ Main pattern implementation idea is described by couple of entities: task state,
 
 ## Entities
 
-Task state denotes a step in task execution it's object must be stored it task's execution metadata, to persist state changes between steps execution. Task state must store the data, required to execute the step. If one step is passing data to another, it has to be done through states.
+Task state denotes a stage in task execution it's object must be stored it task's execution metadata, to persist state changes between stages execution. Task state must store the data, required to execute the stage. If one stage is passing data to another, it has to be done through states.
 
-State handlers are used to implement task execution steps. They receive handled state itself, and some context (usually task id and metadata). As states are stored inside execution metadata, they can be mutable, if you need to persist some step context in event of service being stopped (ex: when loading paginated data, you can store cursor in a state, and update it after each page processing. if application would be stopped, cursor will be restored after application restart).
+State handlers are used to implement task execution stages. They receive handled state itself, and some context (usually task id and metadata). As states are stored inside execution metadata, they can be mutable, if you need to persist some stages context in event of service being stopped (ex: when loading paginated data, you can store cursor in a state, and update it after each page processing. if application would be stopped, cursor will be restored after application restart).
 
 Moves between the states should be encapsulated in state handlers.
 
@@ -29,13 +29,13 @@ State handler execution can return two kinds of results: Finished, FinishedWithR
 
 As state move logic is encapsulated in state handlers, you have to ensure that this abstraction does not leak to outside service code.
 
-Let's imagine that your task state machine is suspended, waiting on some outside callback. This callback is result of some operation, that you started in a previous step, and it has some id. When you receive callback, that this operation is finished, you have to match that operation id with an id of background task you need to proceed.
+Let's imagine that your task state machine is suspended, waiting on some outside callback. This callback is result of some operation, that you started in a previous stage, and it has some id. When you receive callback, that this operation is finished, you have to match that operation id with an id of background task you need to proceed.
 
 The naive way to approach this problem is to add a "match table" that will store pairs of operation ids and background task ids. That way, when you receive a callback, you query that table to determine which task you have to proceed.\
 Validation is when this approach comes short. In an event of failure, you probably do not want to proceed a task in an invalid state, so you need to check, whether task's state comes after the one that triggers on outside operation and suspends the task. The problem in that case, is that you probably moved your task's state machine to the state that comes after outside operation completion, and you must check the task state against it. This leads to discussed leakage itself, as state sequence encapsulated in state handlers, but you must know it here. 
 
-To solve that problem, you should use waiting states. This is a special kind of state, it does not explicitly denotes a step in your task execution, it is rather used to denote that the task is waiting for some specific outside operation.\
-Handler that starts this outside operation, must move state to this waiting state with suspended result. While waiting state handler must perform further state move to the next step of task execution.
+To solve that problem, you should use waiting states. This is a special kind of state, it does not explicitly denotes a stage in your task execution, it is rather used to denote that the task is waiting for some specific outside operation.\
+Handler that starts this outside operation, must move state to this waiting state with suspended result. While waiting state handler must perform further state move to the next stage of task execution.
 
 When waiting state is added into a task state machine, you should use it to check against when proceeding task.\
 Implementation details are presented [further in the article](#waiting-states-1)
@@ -82,7 +82,7 @@ public interface IStateHandler<in TState> where TState : TaskState
 
 ## Starting state
 
-To enforce abstraction, when implementing background task itself, you should always have a starting state, it's handler must perform a move operation to first step of your state machine.
+To enforce abstraction, when implementing background task itself, you should always have a starting state, it's handler must perform a move operation to first stage of your state machine.
 
 ```cs
 public sealed record StartingState : TaskState;
@@ -139,7 +139,7 @@ In the example above, we create a query for background task with the name we nee
 
 That way, if there would be no such task, we can handle a result returned by `ProceedAsync` method, and perform some actions accordingly.
 
-When task is proceeded, it is scheduled for execution, and will resume in WaitingFirstState state, so we have to implement a handler, that will move task's state to the next step.
+When task is proceeded, it is scheduled for execution, and will resume in WaitingFirstState state, so we have to implement a handler, that will move task's state to the next stage.
 
 ```cs
 public class WaitingFirstStateHandler : IStateHandler<WaitingFirstState>
@@ -243,7 +243,7 @@ If retuned handler result does not match either `Finished` or `FinishedWithResul
 
 ## Completed state
 
-You should always have a completed state. The move to this state will be performed by the state handler corresponding to the last step of your task execution. This handler should return `FinishedWithResult` with completed state and finished `BackgroundTaskExecutionResult`.
+You should always have a completed state. The move to this state will be performed by the state handler corresponding to the last stage of your task execution. This handler should return `FinishedWithResult` with completed state and finished `BackgroundTaskExecutionResult`.
 
 For to keep state handling unified, you should create a completed state handler, which would return `FinishedWithResult` with the same completed state and failed `BackgroundTaskExecutionResult` (additionally you can write an error message telling that the already completed task was invoked)
 
