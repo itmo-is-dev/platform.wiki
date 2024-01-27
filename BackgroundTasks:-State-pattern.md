@@ -1,5 +1,13 @@
-Complex, multi-state tasks easily become a giant code-mess class.
-A good way to overcome this, is to decompose each execution steps to its own state. This wiki section describes core concepts and implementation details of using State pattern with Itmo.Dev.Platform.BackgroundTasks.
+When faced with complex, multi-stage business scenarios, implemented as background tasks, it is easy to end up with hard to comprehend giant code mess. The root cause to it, is not so obvious solution to that decomposition problem.
+
+There are two solutions that come to mind right away: encapsulate each stage into it's own service or create chain of background task (to encapsulate each stage in a separate task)
+
+First solution is possible due to `Itmo.Dev.Platform.BackgroundTask`'s execution metadata persistence feature. You can store some data or enum-flags to determine the task's execution stage. Suffice to say, it does not solve decomposition problem nicely, as orchestration code is still has to be present in the task implementation, and it can be bulky and hard to comprehend as well.
+
+Second solution is probably even worse. As it leads to low cohesion between scenario stages. In the longer terms, the process as a whole would be fragmented. The decomposition into separate tasks would make it cognitively harder to interpret it as single process, furthermore individual task semantics could signal that the stages can be run independently (which they probably not).
+
+An alternative way is to use a State pattern, and decompose each execution stage into it's own state.
+This wiki section describes core concepts and implementation details of using State pattern with `Itmo.Dev.Platform.BackgroundTasks`.
 
 [sample code](https://github.com/itmo-is-dev/platform/tree/master/samples/Itmo.Dev.Platform.BackgroundTasks.Samples/StateTask)
 
