@@ -35,10 +35,10 @@ The naive way to approach this problem is to add a "match table" that will store
 
 Validation is when this approach comes falls apart. In an event of failure, you probably do not want to proceed a task in an invalid state, so you need to check, whether task's state comes after the one that triggers on outside operation and suspends the task. The problem in that case, is that you probably moved your task's state machine to the state that comes after outside operation completion, and you must check the task state against it. This leads to discussed leakage, as state sequence encapsulated in state handlers, but you must know it here. 
 
-To solve that problem, you should use waiting states. This is a special kind of state, it does not explicitly denotes a stage in your task execution, it is rather used to denote that the task is waiting for some specific outside operation.\
-Handler that starts this outside operation, must move state to this waiting state with suspended result. While waiting state handler must perform further state move to the next stage of task execution.
+To solve that problem, you should use `waiting states`. This is a special kind of state, it does not explicitly denotes a stage in your task execution, it is rather used to denote that the task is waiting for some specific outside operation.\
+Handler that starts this outside operation, must move state to this `waiting state` with suspended result. While `waiting state handler` must perform further state move to the next stage of task execution.
 
-When waiting state is added into a task state machine, you should use it to check against when proceeding task.\
+When `waiting state` is added into a task state machine, you should use it to check against when proceeding task.\
 Implementation details are presented [further in the article](#waiting-states-1)
 
 
@@ -83,7 +83,7 @@ public interface IStateHandler<in TState> where TState : TaskState
 
 ## Starting state
 
-To enforce abstraction, when implementing background task itself, you should always have a starting state, it's handler must perform a move operation to first stage of your state machine.
+To enforce abstraction, when implementing background task itself, you should always have a starting state, it's handler must perform a move operation to the state, corresponding to the first stage of your scenario.
 
 ```cs
 public sealed record StartingState : TaskState;
@@ -106,7 +106,7 @@ public class StartingStateHandler : IStateHandler<StartingState>
 }
 ```
 
-In this example, starting state immediately puts a task to wait of operation associated with FirstState. For example purposes, an external operation id is randomly generated here. It is stored in a waiting state for this operation.
+In this example, starting state immediately puts a task to wait of operation associated with FirstState. For example purposes, an external operation id is randomly generated here. It is stored in a waiting state for this operation:
 
 ```cs
 public sealed record WaitingFirstState(Guid OperationId) : TaskState;
@@ -114,7 +114,7 @@ public sealed record WaitingFirstState(Guid OperationId) : TaskState;
 
 ## Waiting states
 
-Waiting state was introduced in a previous sample, as discussed before, is used to denote that the task is waiting for some operation completion (in this case, on operation associated with FirstState).
+Waiting state was introduced in a previous sample. As discussed before, is used to denote that the task is waiting for some operation completion (in this case, on operation associated with moving to `FirstState` state).
 
 Let's implement some service code, to proceed task execution. It will run to process some callback of operation finish.
 
@@ -136,11 +136,11 @@ public async Task ProceedFirstStateAsync(Guid operationId, CancellationToken can
 
 In the example above, we create a query for background task with the name we need, in a suspended state. Additionally, we add an execution metadata to include only background tasks in WaitingFistState with received operation id.
 
-> Keep in mind a difference between BackgroundTask's state and state stored in execution metadata. First is a state of a task as a whole (whether it is completed, suspended, or failed), and the latter is the current execution state (your state machine).
+> Keep in mind the difference between BackgroundTask's state and state stored in execution metadata. First is a state of a task as a whole (whether it is completed, suspended, failed or cancelled), and the latter is the current execution state (your state machine).
 
-That way, if there would be no such task, we can handle a result returned by `ProceedAsync` method, and perform some actions accordingly.
+That way, if there would be no such task, we can handle a `ProceedTaskResult.TaskNotFound` result returned by `ProceedAsync` method, and perform some actions accordingly.
 
-When task is proceeded, it is scheduled for execution, and will resume in WaitingFirstState state, so we have to implement a handler, that will move task's state to the next stage.
+When task is proceeded, it is scheduled for execution, and will resume in `WaitingFirstState` state (for current example), so we have to implement a handler, that will move task's state to the next stage.
 
 ```cs
 public class WaitingFirstStateHandler : IStateHandler<WaitingFirstState>
@@ -156,9 +156,9 @@ public class WaitingFirstStateHandler : IStateHandler<WaitingFirstState>
 }
 ```
 
-In our case, after WaitingFirstState - comes FirstState. Note that `StateHandlerResult.Finished` is used here, as the task does not have to wait for anything, it can process FirstState in the current execution.
+In our case, after `WaitingFirstState` - comes `FirstState`. Note that `StateHandlerResult.Finished` is used here, as the task does not have to wait for anything, it can process `FirstState` in the current execution.
 
-## Background task handler
+## Background task
 
 When using State pattern, your background task will become an engine, running this state machine. It has to 1) execute handler for current state, 2) process handler result
 
@@ -273,7 +273,17 @@ This task implementation will continuously execute state handlers until it recei
 
 Described approach helps to distinctly decompose big business process implemented as a background task, while maintaining process logical cohesion.
 
-# Conserns
+# Concerns
+
+## Stage sequence cohesion
+
+As we have encapsulated state moves into state handlers, it can become tricky to determine the order in which our state sequence goes.
+
+We cannot rely on IDE or file system ordering as your states most certainly don't order alphabetically. Workaround with adding number prefixes to state and state handler files is also messy and undesirable (ex: you need to insert a stage in the middle of state sequence, that will lead to all state files refactoring). 
+
+Feasible solution would be to use `HandleAsync`'s switch expression as an order source. It is much easier to move and insert code blocks, than renaming bunch of files. It also makes sense to have an entry point to scenario (the background task) as the source of scenario overview.
+
+> This article does not cover complex state machine scenario (ex: with conditional branching). Despite that, that solution is applicable to it, with an exception that you still would have to rely on state handler source code to determine branching. Solution becomes somewhat tricky when state machine cycles occur. But it is quite the niche case, and there will be some compression tread off you have to make anyway, unless you implement some custom state machine builder (which is way out of scope of this article).
 
 ## Out of order suspend/proceed
 
