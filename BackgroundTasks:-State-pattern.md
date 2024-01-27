@@ -106,7 +106,7 @@ public class StartingStateHandler : IStateHandler<StartingState>
 }
 ```
 
-In this example, starting state immediately puts a task to wait of operation associated with `FirstState`. For example purposes, an external operation id is randomly generated here. It is stored in a waiting state for this operation:
+In this example, starting state immediately puts a task to wait of operation associated with `FirstState`. For example purposes, an external operation id is randomly generated here. It is stored in a `waiting state` for this operation:
 
 ```cs
 public sealed record WaitingFirstState(Guid OperationId) : TaskState;
