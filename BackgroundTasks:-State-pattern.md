@@ -72,4 +72,79 @@ public interface IStateHandler<in TState> where TState : TaskState
 }
 ```
 
+## Starting state
+
+To enforce abstraction, when implementing background task itself, you should always have a starting state, it's handler must perform a move operation to first step of your state machine.
+
+```cs
+public sealed record StartingState : TaskState;
+```
+
+```cs
+public class StartingStateHandler : IStateHandler<StartingState>
+{
+    public ValueTask<StateHandlerResult> HandleAsync(
+        StartingState state,
+        StateHandlerContext context,
+        CancellationToken cancellationToken)
+    {
+        var result = new StateHandlerResult.FinishedWithResult(
+            new WaitingFirstState(Guid.NewGuid()),
+            BackgroundTaskExecutionResult.Suspended.ForEmptyResult().ForError<StateTaskError>());
+
+        return ValueTask.FromResult<StateHandlerResult>(result);
+    }
+}
+```
+
+In this example, starting state immediately puts a task to wait of operation associated with FirstState. For example purposes, an external operation id is randomly generated here. It is stored in a waiting state for this operation.
+
+```cs
+public sealed record WaitingFirstState(Guid OperationId) : TaskState;
+```
+
 ## Waiting states
+
+Waiting state was introduced in a previous sample, as discussed before, is used to denote that the task is waiting for some operation completion (in this case, on operation associated with FirstState).
+
+Let's implement some service code, to proceed task execution. It will run to process some callback of operation finish.
+
+```cs
+public async Task ProceedFirstStateAsync(Guid operationId, CancellationToken cancellationToken)
+{
+    var query = BackgroundTaskQuery.Build(builder => builder
+        .WithName(StateBackgroundTask.Name)
+        .WithState(BackgroundTaskState.Suspended)
+        .WithExecutionMetadata(new StateTaskExecutionMetadata { State = new WaitingFirstState(operationId) }));
+
+    await _runner
+        .ProceedBackgroundTask
+        .WithQuery(query)
+        .WithoutExecutionMetadataModification()
+        .ProceedAsync(cancellationToken);
+}
+```
+
+In the example above, we create a query for background task with the name we need, in a suspended state. Additionally, we add an execution metadata to include only background tasks in WaitingFistState with received operation id.
+
+> Keep in mind a difference between BackgroundTask's state and state stored in execution metadata. First is a state of a task as a whole (whether it is completed, suspended, or failed), and the latter is the current execution state (your state machine).
+
+That way, if there would be no such task, we can handle a result returned by `ProceedAsync` method, and perform some actions accordingly.
+
+When task is proceeded, it is scheduled for execution, and will resume in WaitingFirstState state, so we have to implement a handler, that will move task's state to the next step.
+
+```cs
+public class WaitingFirstStateHandler : IStateHandler<WaitingFirstState>
+{
+    public ValueTask<StateHandlerResult> HandleAsync(
+        WaitingFirstState state,
+        StateHandlerContext context,
+        CancellationToken cancellationToken)
+    {
+        var result = new StateHandlerResult.Finished(new FirstState());
+        return ValueTask.FromResult<StateHandlerResult>(result);
+    }
+}
+```
+
+In our case, after WaitingFirstState - comes FirstState. Note that `StateHandlerResult.Finished` is used here, as the task does not have to wait for anything, it can process FirstState in the current execution.
