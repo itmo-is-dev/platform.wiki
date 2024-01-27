@@ -1,7 +1,7 @@
 # Itmo.Dev.Platform.BackgroundTasks
 
 Configurable library for running application specific background tasks.\
-Supports task suspension, 
+Supports task suspension, execution context persistence.
 
 - [Metadata](#metadata)
 - [Execution metadata](#executionmetadata)
