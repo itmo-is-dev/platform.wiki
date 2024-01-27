@@ -238,15 +238,17 @@ public async Task<BackgroundTaskExecutionResult<EmptyExecutionResult, StateTaskE
 
 > Note that first line of `ExecuteAsync` initialises `StartingState` when needed (would be executed on task's first run)
 
+> Note that if your handler context depends on some changing data, which in this example is is not, you may have to move it's creation inside to `while` loop
+
 In the example above, we process handler result. We always update current state in execution metadata, to the state in result. If the state is `FinishedWithResult`, we return the `BackgroundTaskExecutionResult` from it, finishing current task execution.
 
 If retuned handler result does not match either `Finished` or `FinishedWithResult` cases - something went really wrong, so we return failure result from the task.
 
 ## Completed state
 
-You should always have a completed state. The move to this state will be performed by the state handler corresponding to the last stage of your task execution. This handler should return `FinishedWithResult` with completed state and finished `BackgroundTaskExecutionResult`.
+You should always have a completed state. The move to this state will be performed by the state handler corresponding to the last stage of your task execution. This handler should return `FinishedWithResult` with completed state object and finished `BackgroundTaskExecutionResult`.
 
-For to keep state handling unified, you should create a completed state handler, which would return `FinishedWithResult` with the same completed state and failed `BackgroundTaskExecutionResult` (additionally you can write an error message telling that the already completed task was invoked)
+To keep state handling unified, you should create a completed state handler, which would return `FinishedWithResult` with the same completed state and failed `BackgroundTaskExecutionResult` (additionally you can write an error message telling that the already completed task was invoked).
 
 ```cs
 public class CompletedStateHandler : IStateHandler<CompletedState>
@@ -269,7 +271,7 @@ public class CompletedStateHandler : IStateHandler<CompletedState>
 
 # Summary
 
-This task implementation will continuously execute state handlers until it receives `FinishedWithResult` handler result. If it will contain suspended `BackgroundTaskExecutionResult`, the task would wait for you to somehow proceed it. If received `BackgroundTaskExecutionResult` would be terminal (ie: completed, failed, cancelled) task execution will finish.
+This task implementation will continuously execute state handlers until it receives `FinishedWithResult` handler result. If it will contain suspended `BackgroundTaskExecutionResult`, the task would wait for you to somehow proceed it. If received `BackgroundTaskExecutionResult` would be terminal (ie: completed, failed, cancelled) task will finish.
 
 Described approach helps to distinctly decompose big business process implemented as a background task, while maintaining process logical cohesion.
 
@@ -279,17 +281,17 @@ Described approach helps to distinctly decompose big business process implemente
 
 As we have encapsulated state moves into state handlers, it can become tricky to determine the order in which our state sequence goes.
 
-We cannot rely on IDE or file system ordering as your states most certainly don't order alphabetically. Workaround with adding number prefixes to state and state handler files is also messy and undesirable (ex: you need to insert a stage in the middle of state sequence, that will lead to all state files refactoring). 
+We cannot rely on IDE or file system ordering as your states most certainly do not order alphabetically. Workaround with adding number prefixes to state and state handler files is also messy and undesirable (ex: you need to insert a stage in the middle of state sequence, that will lead to all state files refactoring).
 
-Feasible solution would be to use `HandleAsync`'s switch expression as an order source. It is much easier to move and insert code blocks, than renaming bunch of files. It also makes sense to have an entry point to scenario (the background task) as the source of scenario overview.
+Feasible solution would be to use `HandleAsync`'s switch expression as an order source. It is much easier to move and insert code blocks, than renaming bunch of files. It also makes sense to have an entry point to scenario (the background task) as the scenario overview.
 
-> This article does not cover complex state machine scenario (ex: with conditional branching). Despite that, that solution is applicable to it, with an exception that you still would have to rely on state handler source code to determine branching. Solution becomes somewhat tricky when state machine cycles occur. But it is quite the niche case, and there will be some compression tread off you have to make anyway, unless you implement some custom state machine builder (which is way out of scope of this article).
+> This article does not cover complex state machine scenario (ex: with conditional branching). Despite that, that solution is applicable to it, with an exception that you still would have to rely on state handler source code to determine ordering in case of branching. Solution becomes somewhat tricky when state machine cycles occur. But it is quite the niche case and there will be some compression tradeoff you have to make anyway, unless you implement some custom state machine builder (which is way out of scope of this article).
 
 ## Out of order suspend/proceed
 
-This issue can be seen during waiting state part of task execution. If outside operation can complete really fast, in a way that it's callback could be received prior to background task execution, that yielded suspended result, in completed. In that case, your code may attempt to proceed a "non existing" to formed query task, leading to errors.
+This issue can be seen during `waiting state` part of task execution. If outside operation has probability of completing really fast, in a way that its callback could be received prior to completion of background task execution, that yielded suspended result. In that case, your code may attempt to proceed a task - "non existing" to formed query, leading to errors.
 
 If this scenario is possible in your use case, you should consider using Transactional Inbox pattern, to store and retry outside operation callback. (`Itmo.Dev.Platform.MessagePersistence` package, that will implement transactional boxes TBA).
 
-Alternatively, if you do not have this option, you can start another background task if you wouldn't find a desired task. Suffice to say, this approach has some performance and resource usage implications and may not suit you.
+Alternatively, if you do not have this option , you can start another background task to retry callback. Suffice to say, this approach has some performance and resource usage implications and may not suit you.
 Genuinely, it is not preferred and suggested way to solve this issue, and considered more as a workaround, than a feasible solution.
