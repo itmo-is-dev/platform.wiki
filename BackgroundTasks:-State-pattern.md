@@ -9,7 +9,7 @@ Second solution is probably even worse. As it leads to low cohesion between scen
 An alternative way is to use a State pattern, and decompose each execution stage into it's own state.
 This wiki section describes core concepts and implementation details of using State pattern with `Itmo.Dev.Platform.BackgroundTasks`.
 
-[sample code](https://github.com/itmo-is-dev/platform/tree/master/samples/Itmo.Dev.Platform.BackgroundTasks.Samples/StateTask)
+[sample code](https://github.com/itmo-is-dev/platform/tree/master/samples/Itmo.Dev.Platform.BackgroundTasks.Samples/StateTask) (implementation details is described further in this article)
 
 # Idea
 
