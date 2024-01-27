@@ -1,4 +1,10 @@
 # BackgroundTasks
+
+Configurable library for running application specific background tasks.
+Supports task suspension, execution context persistence.
+
+It uses Hangfire for scheduling and Postgres for storing library data.
+
 - [Creating your own task](https://github.com/itmo-is-dev/platform/wiki/BackgroundTasks:-Creating-your-own-task)
 - [Start your background task](https://github.com/itmo-is-dev/platform/wiki/BackgroundTasks:-Start-you-background-task)
 - [Background task suspension](https://github.com/itmo-is-dev/platform/wiki/BackgroundTasks:-Background-task-suspension)
