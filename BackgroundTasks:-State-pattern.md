@@ -280,4 +280,5 @@ This issue can be seen during waiting state part of task execution. If outside o
 
 If this scenario is possible in your use case, you should consider using Transactional Inbox pattern, to store and retry outside operation callback. (`Itmo.Dev.Platform.MessagePersistence` package, that will implement transactional boxes TBA).
 
-Alternatively, if you do not have this option, you can start another background task if you wouldn't find a 
+Alternatively, if you do not have this option, you can start another background task if you wouldn't find a desired task. Suffice to say, this approach has some performance and resource usage implications and may not suit you.
+Genuinely, it is not preferred and suggested way to solve this issue, and considered more as a workaround, than a feasible solution.
