@@ -35,6 +35,8 @@ Implementation details are presented [further in the article](#waiting-states-1)
 
 # Implementation
 
+## State machine
+
 Define some type to be used as a base class for your states:
 
 ```cs
