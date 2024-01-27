@@ -285,7 +285,7 @@ We cannot rely on IDE or file system ordering as your states most certainly do n
 
 Feasible solution would be to use `HandleAsync`'s switch expression as an order source. It is much easier to move and insert code blocks, than renaming bunch of files. It also makes sense to have an entry point to scenario (the background task) as the scenario overview.
 
-> This article does not cover complex state machine scenario (ex: with conditional branching). Despite that, that solution is applicable to it, with an exception that you still would have to rely on state handler source code to determine ordering in case of branching. Solution becomes somewhat tricky when state machine cycles occur. But it is quite the niche case and there will be some compression tradeoff you have to make anyway, unless you implement some custom state machine builder (which is way out of scope of this article).
+> This article does not cover complex state machine scenario (ex: with conditional branching). Despite that, this solution is applicable to it, with an exception that you still would have to rely on state handler source code to determine ordering in case of branching. Solution becomes somewhat tricky when state machine cycles occur. But it is quite the niche case and there will be some compression tradeoff you have to make anyway, unless you implement some custom state machine builder (which is way out of scope of this article).
 
 ## Out of order suspend/proceed
 
