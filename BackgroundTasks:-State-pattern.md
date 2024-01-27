@@ -262,4 +262,4 @@ public class CompletedStateHandler : IStateHandler<CompletedState>
 
 This task implementation will continuously execute state handlers until it receives `FinishedWithResult` handler result. If it will contain suspended `BackgroundTaskExecutionResult`, the task would wait for you to somehow proceed it. If received `BackgroundTaskExecutionResult` would be terminal (ie: completed, failed, cancelled) task execution will finish.
 
-Described approach helps to distinctly decompose big business process implemented as a background task. 
+Described approach helps to distinctly decompose big business process implemented as a background task, while maintaining process logical cohesion.
