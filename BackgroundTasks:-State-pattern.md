@@ -29,6 +29,8 @@ Validation is when this approach comes short. In an event of failure, you probab
 To solve that problem, you should use waiting states. This is a special kind of state, it does not explicitly denotes a step in your task execution, it is rather used to denote that the task is waiting for some specific outside operation.\
 Handler that starts this outside operation, must move state to this waiting state with suspended result. While waiting state handler must perform further state move to the next step of task execution.
 
+When waiting state is added into a task state machine, you should use it to check against when proceeding task.\
+Implementation details are presented [further in the article](#implementation-waiting-states)
 
 
 # Implementation
@@ -63,3 +65,5 @@ public interface IStateHandler<in TState> where TState : TaskState
         CancellationToken cancellationToken);
 }
 ```
+
+## Waiting states
