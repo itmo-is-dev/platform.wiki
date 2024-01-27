@@ -4,7 +4,7 @@ There are two solutions that come to mind right away: encapsulate each stage int
 
 First solution is possible due to `Itmo.Dev.Platform.BackgroundTask`'s execution metadata persistence feature. You can store some data or enum-flags to determine the task's execution stage. Suffice to say, it does not solve decomposition problem nicely, as orchestration code is still has to be present in the task implementation, and it can be bulky and hard to comprehend as well.
 
-Second solution is probably even worse. As it leads to low cohesion between scenario stages. In the longer terms, the process as a whole would be fragmented. The decomposition into separate tasks would make it cognitively harder to interpret it as single process, furthermore individual task semantics could signal that the stages can be run independently (which they probably not).
+Second solution is probably even worse. As it leads to low cohesion between scenario stages. In the longer terms, the process as a whole would be fragmented. The decomposition into separate tasks would make it cognitively harder to interpret it as single process, furthermore individual task semantics could signal that the stages can be run independently (which they probably not), aggravating the single process interpretation problem.
 
 An alternative way is to use a State pattern, and decompose each execution stage into it's own state.
 This wiki section describes core concepts and implementation details of using State pattern with `Itmo.Dev.Platform.BackgroundTasks`.
