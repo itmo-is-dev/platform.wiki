@@ -134,7 +134,7 @@ public async Task ProceedFirstStateAsync(Guid operationId, CancellationToken can
 }
 ```
 
-In the example above, we create a query for background task with the name we need, in a suspended state. Additionally, we add an execution metadata filter to include only background tasks in WaitingFistState with received operation id.
+In the example above, we create a query for background task with the name we need, in a suspended state. Additionally, we add an execution metadata filter to include only background tasks in `WaitingFistState` with received operation id.
 
 > Keep in mind the difference between BackgroundTask's state and state stored in execution metadata. First is a state of a task as a whole (whether it is completed, suspended, failed or cancelled), and the latter is the current execution state (your state machine).
 
