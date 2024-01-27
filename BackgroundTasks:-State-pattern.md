@@ -170,16 +170,66 @@ private ValueTask<StateHandlerResult> HandleAsync(
         StartingState state => ActivatorUtilities
             .CreateInstance<StartingStateHandler>(_serviceProvider)
             .HandleAsync(state, context, cancellationToken),
+
         WaitingFirstState state => ActivatorUtilities
             .CreateInstance<WaitingFirstStateHandler>(_serviceProvider)
             .HandleAsync(state, context, cancellationToken),
+
         FirstState state => ActivatorUtilities
             .CreateInstance<FirstStateHandler>(_serviceProvider)
             .HandleAsync(state, context, cancellationToken),
+
         CompletedState state => ActivatorUtilities
             .CreateInstance<CompletedStateHandler>(_serviceProvider)
             .HandleAsync(state, context, cancellationToken),
+
         _ => throw new ArgumentOutOfRangeException(nameof(taskState), taskState, "Could not resolve state handler"),
     };
 }
 ```
+
+To simplify type inference of handlers and etc, you can execute `HandleAsync` method directly in switch expression.
+
+### Updating state machine
+
+After current state handler execution, you must update task context, to reflect your state machine changes. So your's task `ExecuteAsync` method would look like so:
+
+```cs
+public async Task<BackgroundTaskExecutionResult<EmptyExecutionResult, StateTaskError>> ExecuteAsync(
+    BackgroundTaskExecutionContext<StateTaskMetadata, StateTaskExecutionMetadata> executionContext,
+    CancellationToken cancellationToken)
+{
+    executionContext.ExecutionMetadata.State ??= new StartingState();
+
+    var context = new StateHandlerContext(executionContext.Id, executionContext.Metadata);
+
+    while (true)
+    {
+        var result = await HandleAsync(executionContext.ExecutionMetadata.State, context, cancellationToken);
+
+        if (result is StateHandlerResult.Finished finished)
+        {
+            executionContext.ExecutionMetadata.State = finished.State;
+            continue;
+        }
+
+        if (result is StateHandlerResult.FinishedWithResult finishedWithResult)
+        {
+            executionContext.ExecutionMetadata.State = finishedWithResult.State;
+            return finishedWithResult.Result;
+        }
+
+        return BackgroundTaskExecutionResult
+            .Failure
+            .ForEmptyResult()
+            .WithError(new StateTaskError($"Invalid handler result = {result}"));
+    }
+}
+```
+
+> Note that first line of `ExecuteAsync` initialises `StartingState` when needed (would be executed on task's first run)
+
+In the example above, we process handler result. We always update current state in execution metadata, to the state in result. If the state is `FinishedWithResult`, we return the `BackgroundTaskExecutionResult` from it, finishing current task execution.
+
+If retuned handler result does not match either `Finished` or `FinishedWithResult` cases - something went really wrong, so we return failure result from the task.
+
