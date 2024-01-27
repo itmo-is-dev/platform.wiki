@@ -3,7 +3,7 @@ You have to specify metadata, execution metadata and handler of type `IBackgroun
 with specified metadata and execution metadata types.
 
 ```csharp
-await _runner
+BackgroundTaskId backgroundTaskId = await _runner
     .StartBackgroundTask
     .WithMetadata(EmptyMetadata.Value)
     .WithExecutionMetadata(EmptyExecutionMetadata.Value)
