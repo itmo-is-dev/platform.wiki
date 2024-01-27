@@ -1,3 +1,5 @@
+# Service collection
+
 ```csharp
 collection.AddPlatformBackgroundTasks(backgroundTaskBuilder => backgroundTaskBuilder
     .ConfigurePersistence(persistenceConfiguration)
@@ -10,9 +12,9 @@ collection.AddPlatformBackgroundTasks(backgroundTaskBuilder => backgroundTaskBui
         .HandleBy<TestBackgroundTask>()));
 ```
 
-### Schema
+# Schema
 
-#### Persistence configuration
+## Persistence configuration
 
 ```json
 {
@@ -23,7 +25,7 @@ collection.AddPlatformBackgroundTasks(backgroundTaskBuilder => backgroundTaskBui
 - SchemaName \
   Name of a PostgreSQL schema to store background task data
 
-#### Scheduling configuration
+## Scheduling configuration
 
 ```json
 {
@@ -47,7 +49,7 @@ collection.AddPlatformBackgroundTasks(backgroundTaskBuilder => backgroundTaskBui
   Delay between hangfire retries, index corresponds to retry number
 
 
-#### Execution configuration
+## Execution configuration
 
 ```json
 {
