@@ -114,7 +114,7 @@ public sealed record WaitingFirstState(Guid OperationId) : TaskState;
 
 ## Waiting states
 
-Waiting state was introduced in a previous sample. As discussed before, is used to denote that the task is waiting for some operation completion (in this case, on operation associated with moving to `FirstState` state).
+Waiting state was introduced in a previous sample. As discussed before, it is used to denote that the task is waiting for some operation completion (in this case, on operation associated with moving to `FirstState` state).
 
 Let's implement some service code, to proceed task execution. It will run to process some callback of operation finish.
 
@@ -134,7 +134,7 @@ public async Task ProceedFirstStateAsync(Guid operationId, CancellationToken can
 }
 ```
 
-In the example above, we create a query for background task with the name we need, in a suspended state. Additionally, we add an execution metadata to include only background tasks in WaitingFistState with received operation id.
+In the example above, we create a query for background task with the name we need, in a suspended state. Additionally, we add an execution metadata filter to include only background tasks in WaitingFistState with received operation id.
 
 > Keep in mind the difference between BackgroundTask's state and state stored in execution metadata. First is a state of a task as a whole (whether it is completed, suspended, failed or cancelled), and the latter is the current execution state (your state machine).
 
