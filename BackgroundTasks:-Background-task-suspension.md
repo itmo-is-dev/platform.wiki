@@ -1,4 +1,4 @@
-## Background task suspension
+# Suspend task execution
 
 You can suspend background task execution and proceed it later (ex: waiting for kafka callback, or user interaction through UI)
 
@@ -23,6 +23,8 @@ public async Task<BackgroundTaskExecutionResult<EmptyExecutionResult, EmptyError
     ...
 }
 ```
+
+# Proceed task execution
 
 To proceed task execution, use `IBackgroundTaskRunner`'s `ProceedBackgroundTask` builder property.\
 You have to configure builder with task search method (either with Id or BackgroundTaskQuery), and optionally, 
