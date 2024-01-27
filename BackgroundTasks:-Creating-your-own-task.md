@@ -26,6 +26,8 @@ otherwise, if task yields no result, you should use `EmptyExecutionResult` type
 If you want to emit custom errors during task execution, you can create type, implementing `IBackgroundTaskError`,
 otherwise, if your business logic does not account for custom errors, you should use `EmptyError` type
 
+# Task handler implementation
+
 Create type, implementing `IBackgroundTask<,,,>` and specify metadata, execution metadata, result and error as generic arguments
 
 ```csharp
