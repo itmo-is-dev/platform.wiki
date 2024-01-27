@@ -233,3 +233,6 @@ In the example above, we process handler result. We always update current state 
 
 If retuned handler result does not match either `Finished` or `FinishedWithResult` cases - something went really wrong, so we return failure result from the task.
 
+# Summary
+
+This task implementation will continuously 
