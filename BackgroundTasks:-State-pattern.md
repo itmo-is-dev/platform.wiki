@@ -47,7 +47,9 @@ Define an interface for state handler:
 
 ```cs
 public record StateHandlerContext(BackgroundTaskId BackgroundTaskId, StateTaskMetadata Metadata);
+```
 
+```cs
 public abstract record StateHandlerResult
 {
     private StateHandlerResult() { }
@@ -58,7 +60,9 @@ public abstract record StateHandlerResult
         TaskState State,
         BackgroundTaskExecutionResult<EmptyExecutionResult, StateTaskError> Result) : StateHandlerResult;
 }
+```
 
+```cs
 public interface IStateHandler<in TState> where TState : TaskState
 {
     ValueTask<StateHandlerResult> HandleAsync(
