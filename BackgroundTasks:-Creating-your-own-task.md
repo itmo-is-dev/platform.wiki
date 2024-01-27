@@ -54,7 +54,7 @@ The difference between them, is that `With*` methods used for parameters, that e
 to specify type arguments (for type inference).\ 
 These method's semantics are explained for each result builder in the following section.
 
-### Success
+## Success
 
 ```csharp
 BackgroundTaskExecutionResult.Success.WithResult(EmptyExecutionResult.Value).ForError<EmptyError>();
@@ -65,7 +65,7 @@ As success result does not expect error, method `ForError` is used to specify er
 
 Alternatively, if you have empty result, or empty error, you can use methods `WithEmptyResult` and `ForEmptyError` respectively.
 
-### Suspended
+## Suspended
 
 ```csharp
 BackgroundTaskExecutionResult.Suspended.ForResult<EmptyExecutionResult>().ForError<EmptyError>();
@@ -76,7 +76,7 @@ As suspended result does not expect error, method `ForError` is used to specify 
 
 Alternatively, if you have empty result, or empty error, you can use methods `ForEmptyResult` and `ForEmptyError` respectively.
 
-### Failure
+## Failure
 
 ```csharp
 BackgroundTaskExecutionResult.Failure.ForResult<EmptyExecutionResult>().WithError(EmptyError.Value);
@@ -87,7 +87,7 @@ As failure result expects a possible error, method `WithError` is used to specif
 
 Alternatively, if you have empty result, or empty error, you can use methods `ForEmptyResult` and `WithEmptyError` respectively.
 
-### Cancellation
+## Cancellation
 
 ```csharp
 BackgroundTaskExecutionResult.Cancellation.ForResult<EmptyExecutionResult>().WithError(EmptyError.Value);
