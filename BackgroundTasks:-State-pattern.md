@@ -30,7 +30,7 @@ To solve that problem, you should use waiting states. This is a special kind of 
 Handler that starts this outside operation, must move state to this waiting state with suspended result. While waiting state handler must perform further state move to the next step of task execution.
 
 When waiting state is added into a task state machine, you should use it to check against when proceeding task.\
-Implementation details are presented [further in the article](#implementation-waiting-states)
+Implementation details are presented [further in the article](#waiting-states-1)
 
 
 # Implementation
