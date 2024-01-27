@@ -8,7 +8,7 @@ Metadata is used as a request for running background tasks. Create type, impleme
 Execution metadata used for restoring task's execution progress from the point it was suspended.
 
 Suspension can occur when task execution is cancelled due to application shutdown
-(when OperationCancelledException or TaskCancelledException is thrown).
+(when `OperationCancelledException` or `TaskCancelledException` is thrown).
 
 In this case, execution metadata is persisted and would be loaded when task execution proceeds (when application is restarted).
 
