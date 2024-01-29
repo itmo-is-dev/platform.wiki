@@ -1,3 +1,6 @@
+# Samples
+- [Simple background task](https://github.com/itmo-is-dev/platform/tree/master/samples/Itmo.Dev.Platform.BackgroundTasks.Samples/SimpleTask)
+
 # Types
 
 ## Metadata
