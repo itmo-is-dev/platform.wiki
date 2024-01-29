@@ -2,9 +2,9 @@
 
 ```csharp
 collection.AddPlatformBackgroundTasks(backgroundTaskBuilder => backgroundTaskBuilder
-    .ConfigurePersistence(persistenceConfiguration)
-    .ConfigureScheduling(schedulingConfiguration)
-    .ConfigureExecution(executionConfiguration)
+    .ConfigurePersistence(builder.Configuration.GetSection("Infrastructure:BackgroundTasks:Persistence"))
+    .ConfigureScheduling(builder.Configuration.GetSection("Infrastructure:BackgroundTasks:Scheduling"))
+    .ConfigureExecution(builder.Configuration.GetSection("Infrastructure:BackgroundTasks:Execution"))
     .AddBackgroundTask(task => task
         .WithMetadata<TestBackgroundTaskMetadata>()
         .WithResult<TestBackgroundTaskResult>()
@@ -28,9 +28,13 @@ collection.AddPlatformBackgroundTasks(backgroundTaskBuilder => backgroundTaskBui
 ### Example configuration
 
 ```json
-"Persistence": {
-  "SchemaName": "background_tasks"
-},
+"Infrastructure": {
+  "BackgroundTasks": {
+    "Persistence": {
+      "SchemaName": "background_tasks"
+    }
+  }
+}
 ```
 
 ## Scheduling configuration
@@ -61,11 +65,15 @@ This configuration section used to configure Hangfire scheduler, these parameter
 ### Example configuration
 
 ```json
-"Scheduling": {
-  "BatchSize": 10,
-  "PollingDelay": "00:00:05",
-  "SchedulerRetryCount": 10,
-  "SchedulerWorkerCount": 2
+"Infrastructure": {
+  "BackgroundTasks": {
+    "Scheduling": {
+      "BatchSize": 10,
+      "PollingDelay": "00:00:05",
+      "SchedulerRetryCount": 10,
+      "SchedulerWorkerCount": 2
+    }
+  }
 }
 ```
 
@@ -84,7 +92,11 @@ This configuration section used to configure Hangfire scheduler, these parameter
 ### Example configuration
 
 ```json
-"Execution": {
-  "MaxRetryCount": 5
+"Infrastructure": {
+  "BackgroundTasks": {
+    "Execution": {
+      "MaxRetryCount": 5
+    }
+  }
 }
 ```
