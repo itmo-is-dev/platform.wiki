@@ -1,3 +1,6 @@
+# Samples 
+- [Counter background task with suspension](https://github.com/itmo-is-dev/platform/tree/master/samples/Itmo.Dev.Platform.BackgroundTasks.Samples/SuspendedTask)
+
 # Suspend task execution
 
 You can suspend background task execution and proceed it later (ex: waiting for kafka callback, or user interaction through UI)
