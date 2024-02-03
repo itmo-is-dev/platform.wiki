@@ -23,7 +23,7 @@ Value of the message
 - Timestamp\
 Time (`DateTimeOffset`) when message was produced to Kafka
 - Topic\
-Name of the topic from which this message was consumed from
+Name of the topic from which this message was consumed
 - Partition\
 Partition from which this message was consumed
 - Offset\
