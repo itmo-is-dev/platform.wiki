@@ -54,11 +54,9 @@ Marks message as failed to handle. It will no longer be handled by your applicat
 - `Ignored`\
 Marks message as not handled. It will be handled by your application at the next inbox execution until it receives `Success` or `Failure` result.
 
+Default result, used when `SetResult` method was not called on instance of `IKafkaInboxMessage<,>`, is configurable.
 
 > `IKafkaInboxMessage<,>` inherits from `IKafkaConsumerMessage<,>` thus it does have all it's properties.
-
-
-Default result, used when `SetResult` method was not called on instance of `IKafkaInboxMessage<,>`, is configurable.
 
 After implementing inbox handler you have to register it, see [inbox confiuration Wiki](https://github.com/itmo-is-dev/platform/wiki/Kafka:-Configuration#inbox) for registration and configuration documentation.
 
