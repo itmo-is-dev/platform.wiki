@@ -152,6 +152,9 @@ Configures an offset selection strategy for consumer's first subscription to the
 
 # Inbox
 
+### Important
+Use have to configure `Itmo.Dev.Platform.MessagePersistence` prior to configuring Kafka inbox.
+
 To use inbox with Kafka consumer, you have to end your configuration with `HandleInboxWith<>` call, instead of `HandleWith<>` and pass a type implementing `IKafkaInboxHandler<,>` to it's generic parameter.
 
 ```cs
@@ -259,6 +262,9 @@ Max message size in bytes that producer can produce to topic. Not required, defa
 ```
 
 # Outbox
+
+### Important
+Use have to configure `Itmo.Dev.Platform.MessagePersistence` prior to configuring Kafka inbox.
 
 To use outbox with Kafka producer, you have to end your configuration with `WithOutbox` method call.
 
