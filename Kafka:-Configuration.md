@@ -40,6 +40,16 @@ Username used to authorise when connecting to Kafka cluster. Required if Securit
 - SaslPassword\
 Password used to authorise when connecting to Kafka cluster. Required if SecurityProtocol is set to `SaslPlaintext` or `SaslSsl`.
 
+## Security protocol cheatsheet
+- Plaintext\
+No additional security configuration needed
+- Ssl\
+Requires `SslCaPem`
+- SaslPlaintext\
+Requires `SaslUsername` and `SaslPassword`
+- SaslSsl\
+Requires `SaslUsername`, `SaslPassword` and `SslCaPem`
+
 ## Configuration example
 
 ```json
