@@ -20,17 +20,17 @@ collection.AddPlatformKafka(builder => builder
 }
 ```
 
-- Host
+- Host\
 Bootstrap servers of Kafka cluster.
-- SecurityProtocol
+- SecurityProtocol\
 Enum that specifies a security protocol used for connection to Kafka cluster. Allowed values: `Plaintext` (default), `Ssl`, `SaslPlaintext`, `SaslSsl`). This value determines whether some other configuration values are required or not.
-- SslCaPem
+- SslCaPem\
 String representation of CA certificate. Required if SecurityProtocol is set to `Ssl` or `SaslSsl`.
-- SaslMechanism
+- SaslMechanism\
 Enum that specifies Sasl mechanism used for connection to Kafka cluster. Allowed values: `Gssapi`, `Plain`, `ScramSha256`, `ScramSha512`, `OAuthBearer`. Used if SecurityProtocol is set to `SaslPlaintext` or `SaslSsl`, but not required (default value = `null`).
-- SaslUsername
+- SaslUsername\
 Username used to authorise when connecting to Kafka cluster. Required if SecurityProtocol is set to `SaslPlaintext` or `SaslSsl`.
-- SaslPassword
+- SaslPassword\
 Password used to authorise when connecting to Kafka cluster. Required if SecurityProtocol is set to `SaslPlaintext` or `SaslSsl`.
 
 ## Configuration example
@@ -89,21 +89,21 @@ collection.AddPlatformKafka(builder => builder
 }
 ```
 
-- IsDisabled
+- IsDisabled\
 Specifies whether consumer is disabled. As consumer options are used as `IOptionsMonitor<>`, it will react in real time to this options being changed.
-- Topic
+- Topic\
 Topic name to be consumer. Required. Changing this option during application execution will lead to undefined behaviour.
-- Group
+- Group\
 Consumer group name used when connecting to Kafka cluster. Not required, default is empty string.
-- InstanceId
+- InstanceId\
 Id of instance in specified consumer group. Not required, default is empty string.
-- ParallelismDegree
+- ParallelismDegree\
 Number of threads that will handle consumed messages. Not required, default is `1`, must be >= 1.
-- BufferSize
+- BufferSize\
 Consumer handler receives messages in batches, this parameter is used to configure maximum batch size. Not required, default is `1`, must be >= 1.
-- BufferWaitLimit
+- BufferWaitLimit\
 To avoid consumer starvation when batching, you can configure maximum time waiting for a single batch accumulation. If the wait time for a singe batch exceeds this threshold, the batch will be yielded with items that were already collected. Not required when BufferSize = `1`, otherwise must be > `TimeSpan.Zero`.
-- ReadLatest
+- ReadLatest\
 Configures an offset selection strategy for consumer's first subscription to the topic. When `true` the offset would default to the latest message in the topic, when `false` the offset will be configured to the first message in the topic. Not required, default = `false`.
 
 
