@@ -1,4 +1,5 @@
 ## Table of contents
+- [General](#general)
 - [Consumer](#consumer)
 - [Inbox](#inbox)
 - [Producer](#producer)
