@@ -10,7 +10,7 @@ public ValueTask HandleAsync(
     CancellationToken cancellationToken)
 ```
 
-After that, you need to register your consumer handler, see [consumer configuration Wiki](https://github.com/itmo-is-dev/platform/wiki/Kafka:-Configuration#consumer) for registration documentation and samples.
+After that, you need to register your consumer handler, see [consumer configuration Wiki](https://github.com/itmo-is-dev/platform/wiki/Kafka:-Configuration#consumer) for registration documentation.
 
 ## Samples
 - https://github.com/itmo-is-dev/platform/tree/master/samples/Itmo.Dev.Platform.Kafka.Samples/Consumer
@@ -39,7 +39,7 @@ Marks message as not handled. It will be handled by your application at the next
 
 Default result, used when `SetResult` method was not called on instance of `IKafkaInboxMessage<,>`, is configurable.
 
-After implementing inbox handler you have to register it, see [inbox confiuration Wiki](https://github.com/itmo-is-dev/platform/wiki/Kafka:-Configuration#inbox) for registration and configuration documentation, as well the samples.
+After implementing inbox handler you have to register it, see [inbox confiuration Wiki](https://github.com/itmo-is-dev/platform/wiki/Kafka:-Configuration#inbox) for registration and configuration documentation.
 
 ## Samples
 - https://github.com/itmo-is-dev/platform/tree/master/samples/Itmo.Dev.Platform.Kafka.Samples/ConsumerInbox
