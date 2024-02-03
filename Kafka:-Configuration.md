@@ -128,6 +128,8 @@ Configures an offset selection strategy for consumer's first subscription to the
 }
 ```
 
+> In this example `BufferWaitLimit` is set to 1 second and 500 milliseconds.
+
 
 # Inbox
 
