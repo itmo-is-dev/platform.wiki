@@ -110,6 +110,7 @@ Configures an offset selection strategy for consumer's first subscription to the
 ## Configuration example
 
 ```json
+{
   "Presentation": {
     "Kafka": {
       "Consumers": {
