@@ -10,11 +10,10 @@ public ValueTask HandleAsync(
     CancellationToken cancellationToken)
 ```
 
+After that, you need to register your consumer handler, see [consumer configuration Wiki](https://github.com/itmo-is-dev/platform/wiki/Kafka:-Configuration#consumer) for registration documentation and samples.
+
 ## Samples
 https://github.com/itmo-is-dev/platform/tree/master/samples/Itmo.Dev.Platform.Kafka.Samples/Consumer
-
-
-After that, you need to register your consumer handler, see [consumer configuration Wiki](https://github.com/itmo-is-dev/platform/wiki/Kafka:-Configuration#consumer) for registration documentation and samples.
 
 # Inbox consumers
 
