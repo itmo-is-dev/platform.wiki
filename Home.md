@@ -6,6 +6,8 @@ It uses Confluent.Kafka for Kafka integration and Itmo.Dev.Platform.MessagePersi
 
 ## Usage documentation
 
+- [Consumers](https://github.com/itmo-is-dev/platform/wiki/Kafka:-Consumers)
+
 # BackgroundTasks
 
 Configurable library for running application specific background tasks.
