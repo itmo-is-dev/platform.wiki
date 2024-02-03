@@ -101,7 +101,7 @@ You can configure custom deserialiser types (that have to implement `IDeserializ
 - IsDisabled\
 Specifies whether consumer is disabled. As consumer options are used as `IOptionsMonitor<>`, it will react in real time to this options being changed.
 - Topic\
-Topic name to be consumer. Required. Changing this option during application execution will lead to undefined behaviour.
+Name of the topic to consume from. Required. Changing this option during application execution will lead to undefined behaviour.
 - Group\
 Consumer group name used when connecting to Kafka cluster. Not required, default is empty string.
 - InstanceId\
@@ -172,7 +172,7 @@ To configure inbox, you must add an `Inbox` subsection in configuration you pass
 Maximum number of messages that inbox processor will poll from database. Required, must be >= `1`.
 - PollingDelay\
 Delay between every polls that inbox processor will execute. Required, must be > `TimeSpan.Zero`.
-- DefaultHandleResult
+- DefaultHandleResult\
 Result of handling inbox message when no result was explicitly set. Not required, default = `Success`.
 
 ## Configuration example
@@ -199,5 +199,53 @@ Result of handling inbox message when no result was explicitly set. Not required
 > In this example `PollingDelay` is set to 500 milliseconds.
 
 # Producer
+
+To register a producer, you have to use same builder, provided in `AddPlatformKafka` extension method.
+
+Call method `AddProducer` in builder's call chain, after `ConfigureOptions` call. It accepts a delegate, used to configure producer's builder.
+
+```cs
+collection.AddPlatformKafka(builder => builder
+    .ConfigureOptions(...)
+    .AddProducer(b => b
+        .WithKey<MessageKey>()
+        .WithValue<MessageValue>()
+        .WithConfiguration(configuration.GetSection("Presentation:Kafka:Producers:MessageName"))
+        .SerializeKeyWithNewtonsoft()
+        .SerializeValueWithNewtonsoft()));
+```
+
+You can configure custom deserialiser types (that have to implement `IDeserializer<>` interface) by using `.DeserializeKeyWith<>` and `.DeserializeKeyWith<T>(IDeserializer<T>)` (same for values). Library provides an extensions for using protobuf and Newtonsoft.Json deserialisers out of the box (`.DeserializeKeyWithProto`, `.DeserializeKeyWithNewtonsoft`)
+
+## Configuration schema
+
+```json
+{
+  "Topic": string,
+  "MessageMaxBytes": int
+}
+```
+
+- Topic\
+Name of the topic to produce to. Required. Changing this option during application execution will lead to undefined behaviour.
+- MessageMaxBytes\
+Max message size in bytes that producer can produce to topic. Not required, default = `1_000_000` (must be >= `1`)
+
+## Configuration example
+
+```json
+{
+  "Presentation": {
+    "Kafka": {
+      "Producers": {
+        "MessageName": {
+          "Topic": "my_topic",
+          "MessageMaxBytes": 2000000
+        },
+      },
+    }
+  }
+}
+```
 
 # Outbox
