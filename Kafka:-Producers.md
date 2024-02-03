@@ -1,4 +1,6 @@
-To use producer, you do not need to implement any interfaces. You can get an instance of `IKafkaMessageProducer<,>` from DI container. 
+To use producer, you do not need to implement any interfaces. You can get an instance of `IKafkaMessageProducer<,>` from DI container.
+
+Use `ProduceAsync` method to produce messages. It accepts `IAsyncEnumberable<KafkaConsumerMessage<,>>` and has an extension overload for accepting a single `KafkaConsumerMessage<,>`. 
 
 Before that, you have to register a consumer with type arguments corresponding to message key and value respectfully. 
 
