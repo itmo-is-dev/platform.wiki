@@ -7,6 +7,8 @@ It uses Confluent.Kafka for Kafka integration and Itmo.Dev.Platform.MessagePersi
 ## Usage documentation
 
 - [Consumers](https://github.com/itmo-is-dev/platform/wiki/Kafka:-Consumers)
+  - [Direct consumers](https://github.com/itmo-is-dev/platform/wiki/Kafka:-Consumers#direct-consumers)
+  - [Inbox consumers](https://github.com/itmo-is-dev/platform/wiki/Kafka:-Consumers#inbox-consumers)
 - [Producers](https://github.com/itmo-is-dev/platform/wiki/Kafka:-Producers)
 
 # BackgroundTasks
