@@ -189,6 +189,8 @@ Result of handling inbox message when no result was explicitly set. Not required
 }
 ```
 
+> In this example `PollingDelay` is configured to 500 milliseconds.
+
 # Producer
 
 # Outbox
