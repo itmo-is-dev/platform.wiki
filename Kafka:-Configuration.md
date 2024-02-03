@@ -149,6 +149,46 @@ collection.AddPlatformKafka(builder => builder
         .HandleInboxWith<InboxMessageHandler>()));
 ```
 
+To configure inbox, you must add an `Inbox` subsection in configuration you pass to the consumer.
+
+## Configuration schema
+
+```json
+{
+  "BatchSize": int,
+  "PollingDelay": string timespan,
+  "DefaultHandleResult": string enum
+}
+```
+
+- BatchSize\
+Maximum number of messages that inbox processor will poll from database. Required, must be >= `1`.
+- PollingDelay\
+Delay between every polls that inbox processor will execute. Required, must be > `TimeSpan.Zero`.
+- DefaultHandleResult
+Result of handling inbox message when no result was explicitly set. Not required, default = `Success`.
+
+## Configuration example
+
+```json
+{
+  "Presentation": {
+    "Kafka": {
+      "Consumers": {
+        "MessageName": {
+          ...
+          "Inbox": {
+            "BatchSize": 100,
+            "PollingDelay": "00:00:00.500",
+            "DefaultHandleResult": "Ignored"
+          }
+        },
+      },
+    }
+  }
+}
+```
+
 # Producer
 
 # Outbox
