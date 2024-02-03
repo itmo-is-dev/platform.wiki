@@ -1,3 +1,9 @@
+## Table of contents
+- [Consumer](#consumer)
+- [Inbox](#inbox)
+- [Producer](#producer)
+- [Outbox](#outbox)
+
 # General
 
 To add platform Kafka to DI container, you should call `AddPlatformKafka` extension method on an `IServiceCollection` instance. This method accepts a delegate, that have to perform some configuration actions on a builder. This builder allows you to specify configuration, add consumers and producers.
