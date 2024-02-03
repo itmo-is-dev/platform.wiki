@@ -12,8 +12,9 @@ public ValueTask HandleAsync(
 
 After that, you need to register your consumer handler, see [consumer configuration Wiki](https://github.com/itmo-is-dev/platform/wiki/Kafka:-Configuration#consumer) for registration documentation.
 
-## Message data 
-`IKafkaConsumerMessage` contains several properties:
+## Message data
+
+`IKafkaConsumerMessage<,>` contains several properties:
 
 - Key\
 Key of the message
