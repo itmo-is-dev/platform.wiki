@@ -71,7 +71,7 @@ Requires `SaslUsername`, `SaslPassword` and `SslCaPem`
 
 To register a consumer, you have to use same builder, provided in `AddPlatformKafka` extension method.
 
-Call method `AddConsumer` in builder's call chain, after `ConfigureOptions` call. It accepts a delegate, used to configure consumer's builder.
+Call method `AddConsumer` in builder's call chain, after `ConfigureOptions` (or other `AddConsumer`, `AddProducer`) call. It accepts a delegate, used to configure consumer's builder.
 
 You must configure message's key and value type, configuration, key and value deserialisers and message handler. All these methods can only be called in a strict order, which is shown in a snipped below. Method `HandleWith<>` accepts a class, implementing `IKafkaConsumerHandler<,>` as it's type parameter.
 
@@ -212,7 +212,7 @@ Result of handling inbox message when no result was explicitly set. Not required
 
 To register a producer, you have to use same builder, provided in `AddPlatformKafka` extension method.
 
-Call method `AddProducer` in builder's call chain, after `ConfigureOptions` call. It accepts a delegate, used to configure producer's builder.
+Call method `AddProducer` in builder's call chain, after `ConfigureOptions` (or other `AddProducer`, `AddConsumer`) call. It accepts a delegate, used to configure producer's builder.
 
 ```cs
 collection.AddPlatformKafka(builder => builder
