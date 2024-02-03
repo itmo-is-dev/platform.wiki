@@ -27,7 +27,7 @@ Enum that specifies a security protocol used for connection to Kafka cluster. Al
 - SslCaPem
 String representation of CA certificate. Required if SecurityProtocol is set to `Ssl` or `SaslSsl`.
 - SaslMechanism
-Enum that specifies Sasl mechanism used for connection to Kafka cluster. Allowed values: `Gssapi`, `Plain`, `ScramSha256`, `ScramSha512`, `OAuthBearer`. Used if SecurityProtocol is set to `SaslPlaintext` or `SaslSsl`, but not required (default value = null).
+Enum that specifies Sasl mechanism used for connection to Kafka cluster. Allowed values: `Gssapi`, `Plain`, `ScramSha256`, `ScramSha512`, `OAuthBearer`. Used if SecurityProtocol is set to `SaslPlaintext` or `SaslSsl`, but not required (default value = `null`).
 - SaslUsername
 Username used to authorise when connecting to Kafka cluster. Required if SecurityProtocol is set to `SaslPlaintext` or `SaslSsl`.
 - SaslPassword
