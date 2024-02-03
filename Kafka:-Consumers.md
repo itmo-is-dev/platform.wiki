@@ -46,8 +46,6 @@ public ValueTask HandleAsync(
 
 `IKafkaInboxMessage<,>` interface allows for granular control over inbox message handling result. You can use its `SetResult(MessageHandleResult)` method for specifying this result. 
 
-> `IKafkaInboxMessage<,>` inherits from `IKafkaConsumerMessage<,>` thus it does have all it's properties.
-
 `MessageHandleResult` enum has a number of values:
 - `Success`\
 Marks message as successfully handled. It will no longer be handled by your application.
@@ -55,6 +53,10 @@ Marks message as successfully handled. It will no longer be handled by your appl
 Marks message as failed to handle. It will no longer be handled by your application.
 - `Ignored`\
 Marks message as not handled. It will be handled by your application at the next inbox execution until it receives `Success` or `Failure` result.
+
+
+> `IKafkaInboxMessage<,>` inherits from `IKafkaConsumerMessage<,>` thus it does have all it's properties.
+
 
 Default result, used when `SetResult` method was not called on instance of `IKafkaInboxMessage<,>`, is configurable.
 
