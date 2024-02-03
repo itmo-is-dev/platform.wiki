@@ -156,7 +156,7 @@ collection.AddPlatformKafka(builder => builder
         .HandleInboxWith<InboxMessageHandler>()));
 ```
 
-To configure inbox, you must add an `Inbox` subsection in configuration you pass to the consumer.
+To configure inbox, you must add an `Inbox` subsection in configuration you pass to the consumer builder.
 
 ## Configuration schema
 
@@ -249,3 +249,59 @@ Max message size in bytes that producer can produce to topic. Not required, defa
 ```
 
 # Outbox
+
+To use outbox with Kafka producer, you have to end your configuration with `WithOutbox` method call.
+
+```cs
+collection.AddPlatformKafka(builder => builder
+    .ConfigureOptions(...)
+    .AddProducer(b => b
+        .WithKey<MessageKey>()
+        .WithValue<MessageValue>()
+        .WithConfiguration(configuration.GetSection("Presentation:Kafka:Producers:MessageName"))
+        .SerializeKeyWithNewtonsoft()
+        .SerializeValueWithNewtonsoft())
+        .WithOutbox());
+```
+
+To configure outbox, you must add an `Outbox` subsection in configuration you pass to the producer builder.
+
+## Configuration schema
+
+```json
+{
+  "BatchSize": int,
+  "PollingDelay": string timespan,
+  "DefaultHandleResult": string enum
+}
+```
+
+- BatchSize\
+Maximum number of messages that inbox processor will poll from database. Required, must be >= `1`.
+- PollingDelay\
+Delay between every polls that inbox processor will execute. Required, must be > `TimeSpan.Zero`.
+- DefaultHandleResult\
+Result of handling inbox message when no result was explicitly set. Not required, default = `Success`.
+
+## Configuration example
+
+```json
+{
+  "Presentation": {
+    "Kafka": {
+      "Producers": {
+        "MessageName": {
+          ...
+          "Inbox": {
+            "BatchSize": 100,
+            "PollingDelay": "00:00:00.500",
+            "DefaultHandleResult": "Ignored"
+          }
+        },
+      },
+    }
+  }
+}
+```
+
+> In this example `PollingDelay` is set to 500 milliseconds.
