@@ -25,7 +25,7 @@ Time (`DateTimeOffset`) when message was produced to Kafka
 - Topic\
 Name of the topic from which this message was consumed from
 - Partition\
-Partition from which this message was consumed from
+Partition from which this message was consumed
 - Offset\
 Offset of consumed message within it's partition 
 
