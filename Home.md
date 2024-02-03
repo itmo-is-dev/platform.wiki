@@ -1,3 +1,11 @@
+# Kafka
+
+A wrapper library for Confluent.Kafka, that provides common abstractions for implementing consumers, producers, inbox and outbox with Apache Kafka.
+
+It uses Confluent.Kafka for Kafka integration and Itmo.Dev.Platform.MessagePersistence for inbox and outbox implementation.
+
+## Usage documentation
+
 # BackgroundTasks
 
 Configurable library for running application specific background tasks.
