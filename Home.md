@@ -1,3 +1,7 @@
+## Table of contents 
+- [Kafka](#kafka)
+- [BackgroundTasks](#backgroundtasks)
+
 # Kafka
 
 A wrapper library for Confluent.Kafka, that provides common abstractions for implementing consumers, producers, inbox and outbox with Apache Kafka.
