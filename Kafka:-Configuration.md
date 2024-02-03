@@ -56,7 +56,7 @@ To register a consumer, you have to use same builder, provided in `AddPlatformKa
 
 Call method `AddConsumer` in builder's call chain, after `ConfigureOptions` call. It accepts a delegate, used to configure consumer's builder.
 
-You must configure message's key and value type, configuration, key and value deserialisers and message handler. All these methods can only be called in a strict order, which is shown in a snipped below.
+You must configure message's key and value type, configuration, key and value deserialisers and message handler. All these methods can only be called in a strict order, which is shown in a snipped below. Method `HandleWith<>` accepts a class, implementing `IKafkaConsumerHandler<,>` as it's type parameter.
 
 ```cs
 string group = Assembly.GetExecutingAssembly().GetName().Name ?? string.Empty;
@@ -71,6 +71,8 @@ collection.AddPlatformKafka(builder => builder
         .DeserializeValueWithNewtonsoft()
         .HandleWith<MessageHandler>()));
 ```
+
+You can configure custom deserialiser types (that have to implement `IDeserializer<>` interface) by using `.DeserializeKeyWith<>` and `.DeserializeKeyWith<T>(IDeserializer<T>)` (same for values). Library provides an extensions for using protobuf and Newtonsoft.Json deserialisers out of the box (`.DeserializeKeyWithProto`, `.DeserializeKeyWithNewtonsoft`)
 
 `WithConfiguration` method can accept a delegate as a second parameter for additional configuration, it allows to configure consumer group and instance id for consumer via `WithGroup` and `WithInstanceId` methods respectively.
 
@@ -132,6 +134,20 @@ Configures an offset selection strategy for consumer's first subscription to the
 
 
 # Inbox
+
+To use inbox with Kafka consumer, you have to end your configuration with `HandleInboxWith<>` call, instead of `HandleWith<>` and pass a type implementing `IKafkaInboxHandler<,>` to it's generic parameter.
+
+```cs
+collection.AddPlatformKafka(builder => builder
+    .ConfigureOptions(...)
+    .AddConsumer(b => b
+        .WithKey<MessageKey>()
+        .WithValue<MessageValue>()
+        .WithConfiguration(...)
+        .DeserializeKeyWithNewtonsoft()
+        .DeserializeValueWithNewtonsoft()
+        .HandleInboxWith<InboxMessageHandler>()));
+```
 
 # Producer
 
