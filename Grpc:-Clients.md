@@ -39,3 +39,52 @@ An url to service you want to configure
   }
 }
 ```
+
+# Clients
+
+After you configured service, you can add a client for it using `WithClient` method.
+
+```cs
+.AddService(service => service
+    .Called("sample")
+    .WithConfiguration(configuration.GetSection("Sample:Grpc"))
+    .WithClient<SampleService.SampleServiceClient>())
+```
+
+# Interceptors
+
+This library provides a convenient way to register client interceptors. There are several ways you can configure interceptors.
+
+## Per client
+
+To configure interceptors per client pass a delegate to `WithClient` method
+
+```cs
+.AddService(service => service
+    ...
+    .WithClient<SampleService.SampleServiceClient>(c => c.WithInterceptor<SampleClientInterceptor>())
+```
+
+## Per service
+
+To configure interceptors per service (for all clients bound to this service), call `WithInterceptor` at the end of call chain in delegate passed to `AddService`.
+
+> Note that per service interceptors must be configured after all clients added, you would not be able to call `WithClient` after `WithInterceptor` was called for service builder.
+
+```cs
+.AddService(service => service
+    ...
+    .WithInterceptor<SampleServiceInterceptor>())
+```
+
+## Globally 
+
+To configure interceptors globally (for all services), call `WithInterceptor` at the end of call chain in delegate passed to `AddPlatformGrpcClients`.
+
+> Note that global interceptors must be configured after all services added, you would not be able to call `AddService` after `WithInterceptor` was called for builder.
+
+```cs
+collection.AddPlatformGrpcClients(clients => clients
+    ...
+    .AddInterceptor<SampleGlobalInterceptor>());
+```
