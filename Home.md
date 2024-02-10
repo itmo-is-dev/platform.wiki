@@ -2,6 +2,15 @@
 - [Kafka](#kafka)
 - [BackgroundTasks](#backgroundtasks)
 
+# Grpc
+
+Wrapper library for easier gRPC client and services configuration.
+
+## Usage documentation
+
+- [Clients](https://github.com/itmo-is-dev/platform/wiki/Grpc:-Clients)
+- [Services](https://github.com/itmo-is-dev/platform/wiki/Grpc:-Services)
+
 # Kafka
 
 A wrapper library for Confluent.Kafka, that provides common abstractions for implementing consumers, producers, inbox and outbox with Apache Kafka.
