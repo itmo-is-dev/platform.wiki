@@ -12,7 +12,7 @@
 Use `AddPlatformGrpcClients` extensions method on `IServiceCollection` to configure gRPC clients in your application. It accepts a delegate that allows you to configure builder for client configurations.
 
 ## Samples
-- https://github.com/itmo-is-dev/platform/blob/master/samples/Itmo.Dev.Platform.Grpc.Samples/Clients/Extensions.cs
+- https://github.com/itmo-is-dev/platform/blob/master/samples/Itmo.Dev.Platform.Grpc.Samples/Clients
 
 # Services
 
