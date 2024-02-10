@@ -5,7 +5,7 @@
   - [Per client](#per-client)
   - [Per services](#per-service)
   - [Global](#global)
-- [Header providers](#header-providers
+- [Header providers](#header-providers)
 
 # General
 
@@ -62,7 +62,7 @@ After you configured service, you can add a client for it using `WithClient` met
 
 # Interceptors
 
-This library provides a convenient way to register client interceptors. There are several ways you can configure interceptors.
+This library provides a convenient way to register client interceptors (interceptors are automatically registered in DI). There are several ways you can configure interceptors.
 
 ## Per client
 
@@ -98,7 +98,7 @@ collection.AddPlatformGrpcClients(clients => clients
     .AddInterceptor<SampleGlobalInterceptor>());
 ```
 
-# Header provider
+# Header providers
 
 You can apply a header modifier for all gRPC requests via `IPlatformGrpcHeaderProvider`. Simply implement this interface and pass it to `AddHeaderProvider` method of builder provided by `AddPlatformGrpcClients` method.
 
@@ -108,3 +108,5 @@ collection.AddPlatformGrpcClients(clients => clients
     ...
     .AddHeaderProvider<HeaderProvider>()
 ```
+
+Library will automatically register passed provider in DI, and will add provided headers to each request.
