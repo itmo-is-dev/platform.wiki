@@ -1,3 +1,12 @@
+- [General](#general)
+- [Services](#services)
+- [Clients](#clients)
+- [Interceptors](#interceptors)
+  - [Per client](#per-client)
+  - [Per services](#per-service)
+  - [Global](#global)
+- [Header providers](#header-providers
+
 # General
 
 Use `AddPlatformGrpcClients` extensions method on `IServiceCollection` to configure gRPC clients in your application. It accepts a delegate that allows you to configure builder for client configurations.
@@ -77,7 +86,7 @@ To configure interceptors per service (for all clients bound to this service), c
     .WithInterceptor<SampleServiceInterceptor>())
 ```
 
-## Globally 
+## Global
 
 To configure interceptors globally (for all services), call `WithInterceptor` at the end of call chain in delegate passed to `AddPlatformGrpcClients`.
 
@@ -87,4 +96,15 @@ To configure interceptors globally (for all services), call `WithInterceptor` at
 collection.AddPlatformGrpcClients(clients => clients
     ...
     .AddInterceptor<SampleGlobalInterceptor>());
+```
+
+# Header provider
+
+You can apply a header modifier for all gRPC requests via `IPlatformGrpcHeaderProvider`. Simply implement this interface and pass it to `AddHeaderProvider` method of builder provided by `AddPlatformGrpcClients` method.
+
+
+```cs
+collection.AddPlatformGrpcClients(clients => clients
+    ...
+    .AddHeaderProvider<HeaderProvider>()
 ```
