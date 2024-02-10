@@ -6,6 +6,9 @@ Use `AddPlatformGrpcServices` extension method on `IServiceCollection` to config
 collection.AddPlatformGrpcServices();
 ```
 
+## Samples
+- https://github.com/itmo-is-dev/platform/tree/master/samples/Itmo.Dev.Platform.Grpc.Samples/Services
+
 # Interceptors
 
 You can configure interceptors for your services by passing a delegate to `AddPlatformGrpcServices` and calling `AddInterceptor` on provided builder.
