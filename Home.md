@@ -1,4 +1,5 @@
 ## Table of contents 
+- [Grpc](#grpc)
 - [Kafka](#kafka)
 - [BackgroundTasks](#backgroundtasks)
 
