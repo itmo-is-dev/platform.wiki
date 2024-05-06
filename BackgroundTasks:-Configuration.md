@@ -1,5 +1,9 @@
 # Service collection
 
+Scheduler implementation is moved out to separate implementation. As if right not only Hangfire scheduler is supported. You need to install `Itmo.Dev.Platform.BackgroundTasks.Hangfire` package and call `UseHangfireScheduling` extension method (as shown below) to register it.
+
+Storage configuration for Persistence and Scheduler is moved out to separate implementations. As if right now only Postgres database is supported. You need to install `Itmo.Dev.Platform.BackgroundTasks.Postgres` and `Itmo.Dev.Platform.BackgroundTasks.Hanfgire.Postgres` packages and call `UsePostgresPersistence` and `UsePostgresJobStorage` extensions method (as shown below) to register them.
+
 ```csharp
 collection.AddPlatformBackgroundTasks(
     tasks => tasks
