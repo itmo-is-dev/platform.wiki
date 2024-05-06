@@ -1,15 +1,19 @@
 # Service collection
 
 ```csharp
-collection.AddPlatformBackgroundTasks(backgroundTaskBuilder => backgroundTaskBuilder
-    .ConfigurePersistence(builder.Configuration.GetSection("Infrastructure:BackgroundTasks:Persistence"))
-    .ConfigureScheduling(builder.Configuration.GetSection("Infrastructure:BackgroundTasks:Scheduling"))
-    .ConfigureExecution(builder.Configuration.GetSection("Infrastructure:BackgroundTasks:Execution"))
-    .AddBackgroundTask(task => task
-        .WithMetadata<TestBackgroundTaskMetadata>()
-        .WithResult<TestBackgroundTaskResult>()
-        .WithError<EmptyError>()
-        .HandleBy<TestBackgroundTask>()));
+collection.AddPlatformBackgroundTasks(
+    tasks => tasks
+        .UsePostgresPersistence(
+            builder => builder.BindConfiguration("Infrastructure:BackgroundTasks:Persistence"))
+        .ConfigureScheduling(
+            builder => builder.BindConfiguration("Infrastructure:BackgroundTasks:Scheduling"))
+        .UseHangfireScheduling(
+            hangfire => hangfire
+                .ConfigureOptions(
+                    builder => builder.BindConfiguration("Infrastructure:BackgroundTasks:Scheduling:Hangfire"))
+                .UsePostgresJobStorage())
+        .ConfigureExecution(configuration)
+        .AddStateMachine());
 ```
 
 # Schema
@@ -39,15 +43,12 @@ collection.AddPlatformBackgroundTasks(backgroundTaskBuilder => backgroundTaskBui
 
 ## Scheduling configuration
 
-This configuration section used to configure Hangfire scheduler, these parameters are passed directly to Hangfire.
+This configuration section used to configure library scheduler.
 
 ```json
 {
   "BatchSize": int,
-  "PollingDelay": timespan,
-  "CancellationCheckInterval": timespan,
-  "SchedulerRetryCount": int,
-  "SchedulerRetryDelays": [int]
+  "PollingDelay": timespan
 }
 ```
 
@@ -55,12 +56,6 @@ This configuration section used to configure Hangfire scheduler, these parameter
   Number of tasks fetched per enqueuing run
 - PollingDelay \
   Delay between enqueuing runs
-- CancellationCheckInterval \
-  Delay between cancellation checks
-- SchedulerRetryCount \
-  Count of retries that hangfire will do, before marking task failed
-- SchedulerRetryDelays \
-  Delay between hangfire retries, index corresponds to retry number
 
 ### Example configuration
 
@@ -69,14 +64,48 @@ This configuration section used to configure Hangfire scheduler, these parameter
   "BackgroundTasks": {
     "Scheduling": {
       "BatchSize": 10,
-      "PollingDelay": "00:00:05",
-      "SchedulerRetryCount": 10,
-      "SchedulerWorkerCount": 2
+      "PollingDelay": "00:00:05"
     }
   }
 }
 ```
 
+## Scheduling configuration (Hangfire)
+
+This configuration section used to configure Hangfire scheduler, these parameters are passed directly to Hangfire.
+
+```json
+{
+  "CancellationCheckInterval": timespan,
+  "SchedulerRetryCount": int,
+  "SchedulerRetryDelays": [int],
+  "SchedulerWorkerCount": int
+}
+```
+
+- CancellationCheckInterval \
+  Delay between cancellation checks
+- SchedulerRetryCount \
+  Count of retries that hangfire will do, before marking task failed
+- SchedulerRetryDelays \
+  Delay between hangfire retries, index corresponds to retry number
+- SchedulerWorkerCount \
+  Count of Hangfire workers
+
+### Example configuration
+
+```json
+"Infrastructure": {
+  "BackgroundTasks": {
+    "Scheduling": {
+      "SchedulerRetryCount": 10,
+      "SchedulerWorkerCount": 2,
+      "SchedulerRetryDelays": [60, 120, 180],
+      "SchedulerWorkerCount": 1
+    }
+  }
+}
+```
 
 ## Execution configuration
 
