@@ -102,10 +102,12 @@ This configuration section used to configure Hangfire scheduler, these parameter
 "Infrastructure": {
   "BackgroundTasks": {
     "Scheduling": {
-      "SchedulerRetryCount": 10,
-      "SchedulerWorkerCount": 2,
-      "SchedulerRetryDelays": [60, 120, 180],
-      "SchedulerWorkerCount": 1
+      "Hangfire": {
+        "SchedulerRetryCount": 10,
+        "SchedulerWorkerCount": 2,
+        "SchedulerRetryDelays": [60, 120, 180],
+        "SchedulerWorkerCount": 1
+      }
     }
   }
 }
