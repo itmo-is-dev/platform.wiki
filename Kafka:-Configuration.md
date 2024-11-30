@@ -288,7 +288,8 @@ To configure outbox, you must add an `Outbox` subsection in configuration you pa
 {
   "BatchSize": int,
   "PollingDelay": string timespan,
-  "DefaultHandleResult": string enum
+  "DefaultHandleResult": string enum,
+  "Strategy": string enum
 }
 ```
 
@@ -298,6 +299,8 @@ Maximum number of messages that inbox processor will poll from database. Require
 Delay between every polls that inbox processor will execute. Required, must be > `TimeSpan.Zero`.
 - DefaultHandleResult\
 Result of handling inbox message when no result was explicitly set. Not required, default = `Success`.
+- Strategy\
+Strategy of how outbox will be used. `Always` – messages will always be placed into outbox before producing. `Fallback` – messages will be placed into outbox only if direct produce to Kafka topic fails. Not required, default = `Always`.
 
 ## Configuration example
 
@@ -308,10 +311,11 @@ Result of handling inbox message when no result was explicitly set. Not required
       "Producers": {
         "MessageName": {
           ...
-          "Inbox": {
+          "Outbox": {
             "BatchSize": 100,
             "PollingDelay": "00:00:00.500",
-            "DefaultHandleResult": "Ignored"
+            "DefaultHandleResult": "Ignored",
+            "Strategy": "Fallback"
           }
         },
       },
